@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US Stock Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Live market dashboard</p>
+      <h1>US Stock Dashboard</h1>
+      <p class="sub">Major indexes, the Magnificent Seven, and sector ETFs. Quotes refresh every minute when a Finnhub API key is saved in this browser.</p>
+    </header>
+    <form id="key-form" class="panel">
+      <label for="api-key">Finnhub API key</label>
+      <div class="row">
+        <input id="api-key" type="password" autocomplete="off" placeholder="Paste your own key — it stays in localStorage">
+        <button type="submit">Save & load</button>
+        <button type="button" id="clear-key" class="secondary">Clear</button>
+      </div>
+      <p class="note">The key is never committed to GitHub or sent anywhere except Finnhub. Quote timeliness depends on your Finnhub plan and market hours.</p>
+    </form>
+    <div class="status"><span id="updated">Add a key to load quotes.</span></div>
+    <section id="quotes" class="grid" aria-live="polite"></section>
+    <p class="note">This standalone GitHub version covers live quotes. The original hosted version also includes server-side hourly briefings and macro analysis, which are not reproduced here.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
